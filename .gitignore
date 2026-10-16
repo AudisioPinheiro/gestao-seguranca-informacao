@@ -1,0 +1,24 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Docker / laboratório
+**/var/log/cowrie/
+*.log
+
+# Entregas pesadas dos alunos (manter fora do histórico)
+entrega/*.mp4
+entrega/*.mov
