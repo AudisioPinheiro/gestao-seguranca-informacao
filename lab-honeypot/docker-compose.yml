@@ -1,0 +1,42 @@
+version: '3.8'
+
+networks:
+  lab_net:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.28.0.0/16
+
+services:
+  honeypot:
+    image: cowrie/cowrie:latest
+    container_name: lab-honeypot
+    networks:
+      lab_net:
+        ipv4_address: 172.28.0.10
+    ports:
+      - "2222:2222"
+    volumes:
+      # Injeta a credencial que configuramos
+      - ./honeypot/etc/userdb.txt:/cowrie/cowrie-git/etc/userdb.txt:ro
+      # Mapeia a pasta de logs para a sua máquina para o coletor poder ler
+      - ./honeypot/var/log/cowrie:/cowrie/cowrie-git/var/log/cowrie
+
+  attacker:
+    build: ./attacker
+    container_name: lab-attacker
+    networks:
+      - lab_net
+    # Mantém o container ativo em background para podermos entrar e rodar os ataques
+    tty: true
+    stdin_open: true
+
+  collector:
+    build: ./collector
+    container_name: lab-collector
+    networks:
+      - lab_net
+    volumes:
+      # Lê os logs gerados pelo honeypot
+      - ./honeypot/var/log/cowrie:/var/log/cowrie:ro
+    tty: true

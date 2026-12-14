@@ -1,0 +1,4 @@
+admin
+ubuntu
+root
+guest
